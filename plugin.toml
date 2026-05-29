@@ -1,0 +1,49 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-depsdev-project-package-versions"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "deps.dev project package versions subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-depsdev-project-package-versions"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "depsdev.project.package-version/list",
+  "depsdev.project.package-version/get",
+  "depsdev.project.package-version/schema",
+  "health/check",
+]
+subject_kinds = ["depsdev.project.package-version"]
+
+[[env]]
+key = "DEPSDEV_PROJECT"
+description = "Project identifier, for example github.com/facebook/react or facebook/react."
+required = true
+
+[[env]]
+key = "DEPSDEV_API_URL"
+description = "Optional deps.dev API base URL. Defaults to https://api.deps.dev/v3."
+required = false
+
+[[env]]
+key = "DEPSDEV_WEB_URL"
+description = "Optional deps.dev web base URL. Defaults to https://deps.dev."
+required = false
+
+[[env]]
+key = "DEPSDEV_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "DEPSDEV_LIMIT"
+description = "Optional list page size from 1 to 1500. Defaults to 100."
+required = false
